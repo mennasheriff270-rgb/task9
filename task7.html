@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HTML CSS JS Tutorials</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f0f0f0;color:#333}
+.sec-title{text-align:center;padding:50px 20px 30px;display:flex;align-items:center;justify-content:center;gap:16px}
+.sec-title h2{font-size:24px;font-weight:900;letter-spacing:3px;text-transform:uppercase;border:3px solid #333;padding:10px 24px;background:#fff}
+.dot{width:10px;height:10px;border-radius:50%;background:#2196f3;display:inline-block}
+
+.tw{max-width:540px;margin:0 auto;padding:0 16px 60px}
+.info{background:#fff;border:1px solid #ddd;border-radius:4px;text-align:center;padding:12px;font-size:14px;margin-bottom:14px}
+.info span,.bl span{color:#2196f3;font-weight:700}
+.lvls{display:flex;gap:8px;margin-bottom:14px;justify-content:center}
+.lb{padding:7px 18px;border:2px solid #2196f3;background:#fff;color:#2196f3;font-size:13px;border-radius:4px;cursor:pointer;font-weight:700}
+.lb.on,.lb:hover{background:#2196f3;color:#fff}
+#sb{display:block;width:100%;padding:15px;background:#009688;color:#fff;font-size:17px;font-weight:700;border:none;border-radius:4px;cursor:pointer;margin-bottom:14px}
+#sb:hover{background:#00796b}#sb:disabled{background:#aaa;cursor:not-allowed}
+#cw{text-align:center;font-size:52px;font-weight:900;color:#2196f3;margin:8px 0 14px;min-height:62px;display:none}
+#ti{display:block;width:100%;padding:12px 16px;font-size:16px;border:2px solid #2196f3;border-radius:4px;outline:none;background:#fff;margin-bottom:14px}
+#ti:disabled{background:#f5f5f5}
+#wp{background:#fff;border:1px solid #ddd;border-radius:4px;text-align:center;padding:14px;font-size:14px;color:#888;margin-bottom:14px}
+#wg{background:#fff;border:1px solid #ddd;border-radius:4px;padding:14px;margin-bottom:14px;display:none;flex-wrap:wrap;gap:8px;justify-content:center}
+.wt{background:#2196f3;color:#fff;padding:5px 12px;border-radius:4px;font-size:13px}
+.wt.done{background:#aaa}
+.bl{display:flex;justify-content:space-between;font-size:14px;color:#555;margin-bottom:10px}
+#go{text-align:center;font-size:30px;font-weight:700;color:#f44336;margin-top:10px;display:none;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:880px;margin:0 auto;padding:0 20px 60px}
+.sc{background:#fff;border-radius:6px;padding:28px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.sn{font-size:50px;font-weight:900;color:#2196f3;line-height:1;margin-bottom:6px}
+.sl{font-size:13px;color:#777}
+
+.vw{max-width:880px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:270px 1fr;border:1px solid #ddd;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07);border-radius:4px;overflow:hidden}
+.vs{border-right:1px solid #eee}
+.vh{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;font-size:14px;font-weight:700;border-bottom:1px solid #eee}
+.vi{padding:11px 14px;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background .15s}
+.vi:hover,.vi.on{background:#e8f4fd}
+.vi p{font-size:13px;font-weight:500;margin-bottom:3px}
+.vi span{font-size:12px;color:#999}
+.vm{display:flex;flex-direction:column}
+.vimg{width:100%;aspect-ratio:16/9;overflow:hidden;background:#2196f3;display:flex;align-items:center;justify-content:center}
+.vimg svg{width:80px;height:80px;opacity:.4}
+.vc{padding:11px 14px;font-size:14px;color:#555;border-top:1px solid #eee}
+
+.po{max-width:940px;margin:0 auto;padding:0 30px 80px;position:relative}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pc{background:#fff;border-radius:6px;padding:30px 24px 26px;box-shadow:0 2px 10px rgba(0,0,0,.07);position:relative;text-align:center;transition:transform .2s}
+.pc:hover{transform:translateY(-4px)}
+.bdg{position:absolute;top:0;right:22px;background:#2196f3;color:#fff;font-size:11px;font-weight:700;writing-mode:vertical-rl;clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);height:68px;display:flex;align-items:center;justify-content:center;padding:4px 8px}
+.pn{font-size:19px;font-weight:700;margin-bottom:16px;color:#222}
+.si{margin:0 auto 14px;width:60px;height:60px}
+.si svg{width:60px;height:60px}
+.pp{font-size:50px;font-weight:900;color:#2196f3;line-height:1;margin-bottom:4px}
+.pper{font-size:13px;color:#aaa;margin-bottom:18px}
+.pf{list-style:none;text-align:left;margin-bottom:22px}
+.pf li{font-size:14px;color:#555;padding:6px 0;border-bottom:1px solid #f2f2f2;display:flex;align-items:center;gap:7px}
+.pf li::before{content:'✓';color:#2196f3;font-weight:700}
+.pb{display:block;width:100%;padding:11px;background:#2196f3;color:#fff;border:none;border-radius:4px;font-size:14px;font-weight:700;cursor:pointer}
+.pb:hover{background:#1976d2}
+.dd{position:absolute;right:-8px;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(6,10px);gap:7px;pointer-events:none}
+.dd span{width:6px;height:6px;border-radius:50%;background:#2196f3;opacity:.22;display:block}
+footer{background:#2196f3;color:#fff;text-align:center;padding:18px;font-size:13px}
+</style>
+</head>
+<body>
+ 
+<nav style="background:#2196f3;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:56px;position:sticky;top:0;z-index:100">
+  <div style="font-size:18px;font-weight:900;letter-spacing:2px">JS TUTORIALS</div>
+ 
+</nav>
+ 
+<!-- TYPING -->
+<div id="typing" class="sec-title"><span class="dot"></span><h2>Typing Speed Test Game</h2><span class="dot"></span></div>
+<div class="tw">
+  <div class="info">You Are Playing On [ <span id="ln">Normal</span> ] Level &amp; You Have [ <span id="ls">3</span> ] Seconds To Type The Word</div>
+  <div class="lvls">
+    <button class="lb" data-level="easy" data-sec="5">Easy</button>
+    <button class="lb on" data-level="normal" data-sec="3">Normal</button>
+    <button class="lb" data-level="hard" data-sec="1">Hard</button>
+  </div>
+  <button id="sb">Start Playing</button>
+  <div id="cw"></div>
+  <input id="ti" type="text" placeholder="Type The Word Here..." autocomplete="off" spellcheck="false" disabled/>
+  <div id="wp">Words Will Show Here</div>
+  <div id="wg"></div>
+  <div class="bl"><span>Time Left: <span id="tl">3</span> Seconds</span><span>Score: <span id="sc">0</span> From <span id="tot">30</span></span></div>
+  <div id="go">Game Over</div>
+</div>
+ 
+<!-- NUMBERS -->
+<div id="numbers" class="sec-title"><span class="dot"></span><h2>Increase Numbers On Scrolling</h2><span class="dot"></span></div>
+<div class="sg" id="ss">
+  <div class="sc"><div class="sn" data-target="1500" data-suffix="+">0+</div><div class="sl">Happy Clients</div></div>
+  <div class="sc"><div class="sn" data-target="250" data-suffix="+">0+</div><div class="sl">Projects Done</div></div>
+  <div class="sc"><div class="sn" data-target="98" data-suffix="%">0%</div><div class="sl">Success Rate</div></div>
+  <div class="sc"><div class="sn" data-target="12" data-suffix=" Yrs">0 Yrs</div><div class="sl">Experience</div></div>
+</div>
+ 
+<!-- VIDEOS -->
+<div id="videos" class="sec-title"><span class="dot"></span><h2>Top Videos</h2><span class="dot"></span></div>
+<div class="vw">
+  <div class="vs">
+    <div class="vh">Top Videos <span>&#8646;</span></div>
+    <div class="vi on" data-i="0"><p>How To Create Sub Domain</p><span>05:18</span></div>
+    <div class="vi" data-i="1"><p>Playing With The DNS</p><span>03:18</span></div>
+    <div class="vi" data-i="2"><p>Everything About The Virtual Hosts</p><span>05:25</span></div>
+    <div class="vi" data-i="3"><p>How To Monitor Your Website</p><span>04:16</span></div>
+    <div class="vi" data-i="4"><p>Uncharted Beating The Last Boss</p><span>07:48</span></div>
+    <div class="vi" data-i="5"><p>Ys Oath In Felghana Overview</p><span>03:12</span></div>
+    <div class="vi" data-i="6"><p>Ys Series All Games Ending</p><span>08:10</span></div>
+  </div>
+  <div class="vm">
+    <div class="vimg" id="vt">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+    <div class="vc" id="vcp">How To Create Sub Domain</div>
+  </div>
+</div>
+ 
+<!-- PRICING -->
+<div id="pricing" class="sec-title"><span class="dot"></span><h2>Pricing Plans</h2><span class="dot"></span></div>
+<div class="po">
+  <div class="pg">
+    <div class="pc">
+      <div class="pn">Basic</div>
+      <div class="si"><svg viewBox="0 0 64 64" fill="none"><rect x="8" y="10" width="48" height="12" rx="3" stroke="#2196f3" stroke-width="2.5"/><circle cx="50" cy="16" r="3" fill="#2196f3"/><rect x="8" y="26" width="48" height="12" rx="3" stroke="#2196f3" stroke-width="2.5"/><circle cx="50" cy="32" r="3" fill="#2196f3"/><rect x="8" y="42" width="48" height="12" rx="3" stroke="#2196f3" stroke-width="2.5"/><circle cx="50" cy="48" r="3" fill="#2196f3"/></svg></div>
+      <div class="pp">$15</div><div class="pper">Per Month</div>
+      <ul class="pf"><li>10GB HDD Space</li><li>5 Email Addresses</li><li>2 Subdomains</li><li>1 Database</li><li>Basic Support</li></ul>
+      <button class="pb">Get Started</button>
+    </div>
+    <div class="pc">
+      <div class="bdg">Most Popular</div>
+      <div class="pn">Advanced</div>
+      <div class="si"><svg viewBox="0 0 64 64" fill="none"><rect x="8" y="8" width="48" height="12" rx="3" stroke="#2196f3" stroke-width="2.5"/><circle cx="50" cy="14" r="3" fill="#2196f3"/><rect x="8" y="24" width="48" height="12" rx="3" stroke="#2196f3" stroke-width="2.5"/><circle cx="50" cy="30" r="3" fill="#2196f3"/><line x1="32" y1="36" x2="32" y2="44" stroke="#2196f3" stroke-width="2.5"/><rect x="20" y="44" width="24" height="12" rx="3" stroke="#2196f3" stroke-width="2.5"/></svg></div>
+      <div class="pp">$25</div><div class="pper">Per Month</div>
+      <ul class="pf"><li>20GB HDD Space</li><li>10 Email Addresses</li><li>5 Subdomains</li><li>3 Databases</li><li>Priority Support</li></ul>
+      <button class="pb">Get Started</button>
+    </div>
+    <div class="pc">
+      <div class="pn">Professional</div>
+      <div class="si"><svg viewBox="0 0 64 64" fill="none"><rect x="8" y="10" width="48" height="12" rx="3" stroke="#2196f3" stroke-width="2.5"/><circle cx="50" cy="16" r="3" fill="#2196f3"/><rect x="8" y="26" width="48" height="12" rx="3" stroke="#2196f3" stroke-width="2.5"/><circle cx="50" cy="32" r="3" fill="#2196f3"/><ellipse cx="32" cy="50" rx="16" ry="8" stroke="#2196f3" stroke-width="2.5"/><line x1="32" y1="38" x2="32" y2="42" stroke="#2196f3" stroke-width="2.5"/></svg></div>
+      <div class="pp">$45</div><div class="pper">Per Month</div>
+      <ul class="pf"><li>50GB HDD Space</li><li>20 Email Addresses</li><li>10 Subdomains</li><li>5 Databases</li><li>24/7 Support</li></ul>
+      <button class="pb">Get Started</button>
+    </div>
+  </div>
+  <div class="dd"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+ 
+<footer>HTML &bull; CSS &bull; JavaScript Tutorials &mdash; 2024</footer>
+ 
+<script>
+const wds=["Hello","Programming","Code","Javascript","Country","Testing","Youtube","Linkedin","Twitter","Github","Leetcode","Internet","Python","Scala","Destructuring","Paradigm","Styling","Cascade","Documentation","Coding","Funny","Working","Dependencies","Task","Runner","Roles","Test","Rust","Playing","Town","React","Angular","Vue","Node","Express","Database","Frontend","Backend","Deploy","Server","Client","Array","Object","Function","Variable","Module","Import","Export","Promise","Async","Await","Fetch","Browser","Network","Domain","Cloud","Docker","Linux","Terminal","Script","Debug","Console","Button","Table","Color","Border","Flexbox","Grid","Animation","Layout","Design"];
+let cw='',score=0,tot=30,tl=3,max=3,tmr=null,on=false,used=[],all=[];
+const $=id=>document.getElementById(id);
+const sb=$('sb'),ti=$('ti'),cwEl=$('cw'),wp=$('wp'),wg=$('wg'),tlEl=$('tl'),scEl=$('sc'),totEl=$('tot'),go=$('go'),ln=$('ln'),ls=$('ls');
+ 
+document.querySelectorAll('.lb').forEach(b=>b.addEventListener('click',()=>{
+  if(on)return;
+  document.querySelectorAll('.lb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  max=tl=+b.dataset.sec;
+  tlEl.textContent=max;ln.textContent=b.dataset.level[0].toUpperCase()+b.dataset.level.slice(1);ls.textContent=max;
+}));
+ 
+const rnd=a=>[...a].sort(()=>Math.random()-.5);
+function render(){wg.innerHTML=all.map((w,i)=>`<span class="wt ${used.includes(i)?'done':''}" id="t${i}">${w}</span>`).join('');}
+ 
+function next(){
+  clearInterval(tmr);
+  const rem=all.map((_,i)=>i).filter(i=>!used.includes(i));
+  if(!rem.length){end();return;}
+  const idx=rem[Math.floor(Math.random()*rem.length)];
+  cw=all[idx];cwEl.textContent=cw;cwEl.style.display='block';
+  tl=max;tlEl.textContent=tl;ti.value='';
+  tmr=setInterval(()=>{tlEl.textContent=--tl;if(tl<=0){clearInterval(tmr);used.push(idx);const t=$('t'+idx);if(t)t.classList.add('done');render();used.length>=tot?end():next();}},1000);
+}
+ 
+function start(){
+  score=0;used=[];all=rnd(wds).slice(0,tot);
+  scEl.textContent=0;totEl.textContent=tot;go.style.display='none';
+  sb.disabled=true;ti.disabled=false;ti.value='';ti.focus();on=true;
+  wp.style.display='none';wg.style.display='flex';render();next();
+}
+ 
+ti.addEventListener('input',()=>{
+  if(ti.value.trim().toLowerCase()===cw.toLowerCase()){
+    clearInterval(tmr);scEl.textContent=++score;
+    const idx=all.indexOf(cw);used.push(idx);const t=$('t'+idx);if(t)t.classList.add('done');
+    ti.value='';used.length>=tot?end():next();
+  }
+});
+ 
+function end(){clearInterval(tmr);on=false;ti.disabled=true;sb.disabled=false;sb.textContent='Play Again';cwEl.style.display='none';tlEl.textContent=0;go.style.display='block';}
+sb.addEventListener('click',start);totEl.textContent=tot;tlEl.textContent=max;
+ 
+function anim(el){
+  const tgt=+el.dataset.target,suf=el.dataset.suffix||'',t0=performance.now();
+  (function s(now){const p=Math.min((now-t0)/2000,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(e*tgt).toLocaleString()+suf;p<1?requestAnimationFrame(s):el.textContent=tgt.toLocaleString()+suf;})(t0);
+}
+let done=false;
+new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting&&!done){done=true;document.querySelectorAll('.sn[data-target]').forEach(anim);}});},{threshold:.3}).observe($('ss'));
+ 
+const colors=['1565c0','0277bd','00695c','2e7d32','4a148c','880e4f','b71c1c'];
+document.querySelectorAll('.vi').forEach(v=>v.addEventListener('click',()=>{
+  document.querySelectorAll('.vi').forEach(x=>x.classList.remove('on'));
+  v.classList.add('on');const i=+v.dataset.i;
+  $('vt').style.background='#'+colors[i];$('vcp').textContent=caps[i];
+}));
+</script>
+</body>
+</html>
